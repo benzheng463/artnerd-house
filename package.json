@@ -1,0 +1,55 @@
+{
+  "name": "german-dict-launcher",
+  "version": "1.0.0",
+  "description": "德语词典桌面启动器 - 快速查询德译中",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable"
+  },
+  "keywords": ["german", "dictionary", "translator"],
+  "author": "Hower",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^42.5.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.german-dict.launcher",
+    "productName": "德语词典",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "styles.css",
+      "renderer.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "德语词典"
+    },
+    "portable": {
+      "artifactName": "德语词典-${version}-便携版.exe"
+    }
+  }
+}

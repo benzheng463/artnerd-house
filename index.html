@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>德语词典启动器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 标题栏 -->
+    <div class="titlebar">
+      <div class="title">🇩🇪 德语词典</div>
+      <div class="controls">
+        <button class="btn-minimize" onclick="minimizeWindow()">─</button>
+        <button class="btn-close" onclick="closeWindow()">✕</button>
+      </div>
+    </div>
+
+    <!-- 搜索区域 -->
+    <div class="search-section">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="输入德语单词..." autofocus>
+        <button id="searchBtn" onclick="searchWord()">🔍</button>
+      </div>
+      <div class="shortcuts">
+        <span class="hint">Ctrl+Shift+D 呼出</span>
+        <span class="hint">Esc 隐藏</span>
+      </div>
+    </div>
+
+    <!-- 词典选择 -->
+    <div class="dict-selector">
+      <button class="dict-btn active" data-source="leo" onclick="selectDict(this)">
+        📚 LEO
+      </button>
+      <button class="dict-btn" data-source="dictcc" onclick="selectDict(this)">
+        📖 dict.cc
+      </button>
+      <button class="dict-btn" data-source="fodian" onclick="selectDict(this)">
+        📕 德语助手
+      </button>
+      <button class="dict-btn" data-source="youdao" onclick="selectDict(this)">
+        📗 有道
+      </button>
+      <button class="dict-btn" data-source="google" onclick="selectDict(this)">
+        🌐 Google
+      </button>
+    </div>
+
+    <!-- 快捷操作 -->
+    <div class="quick-actions">
+      <button class="action-btn primary" onclick="searchWord()">
+        查询当前词典
+      </button>
+      <button class="action-btn secondary" onclick="searchAll()">
+        全部词典打开
+      </button>
+    </div>
+
+    <!-- 历史记录 -->
+    <div class="history-section">
+      <div class="section-header">
+        <span>📋 历史记录</span>
+        <button class="clear-btn" onclick="clearHistory()">清空</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <div class="empty-hint">暂无查询记录</div>
+      </div>
+    </div>
+
+    <!-- 状态栏 -->
+    <div class="statusbar">
+      <span id="status">就绪</span>
+      <span class="version">v1.0.0</span>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
