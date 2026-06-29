@@ -10,8 +10,9 @@
   <div class="container">
     <!-- 标题栏 -->
     <div class="titlebar">
-      <div class="title">🇩🇪 德语词典</div>
+      <div class="title">🇩🇪 <span data-i18n="title">德语词典</span></div>
       <div class="controls">
+        <button class="btn-lang" onclick="switchLang()" title="切换语言">🌐</button>
         <button class="btn-minimize" onclick="minimizeWindow()">─</button>
         <button class="btn-close" onclick="closeWindow()">✕</button>
       </div>
@@ -20,12 +21,12 @@
     <!-- 搜索区域 -->
     <div class="search-section">
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="输入德语单词..." autofocus>
+        <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="输入德语单词..." autofocus>
         <button id="searchBtn" onclick="searchWord()">🔍</button>
       </div>
       <div class="shortcuts">
-        <span class="hint">Ctrl+Shift+D 呼出</span>
-        <span class="hint">Esc 隐藏</span>
+        <span class="hint" data-i18n="shortcutHint">Ctrl+Shift+D 呼出</span>
+        <span class="hint" data-i18n="escHint">Esc 隐藏</span>
       </div>
     </div>
 
@@ -50,10 +51,10 @@
 
     <!-- 快捷操作 -->
     <div class="quick-actions">
-      <button class="action-btn primary" onclick="searchWord()">
+      <button class="action-btn primary" onclick="searchWord()" data-i18n="searchCurrent">
         查询当前词典
       </button>
-      <button class="action-btn secondary" onclick="searchAll()">
+      <button class="action-btn secondary" onclick="searchAll()" data-i18n="searchAll">
         全部词典打开
       </button>
     </div>
@@ -61,17 +62,17 @@
     <!-- 历史记录 -->
     <div class="history-section">
       <div class="section-header">
-        <span>📋 历史记录</span>
-        <button class="clear-btn" onclick="clearHistory()">清空</button>
+        <span>📋 <span data-i18n="historyTitle">历史记录</span></span>
+        <button class="clear-btn" onclick="clearHistory()" data-i18n="clearHistory">清空</button>
       </div>
       <div id="historyList" class="history-list">
-        <div class="empty-hint">暂无查询记录</div>
+        <div class="empty-hint" data-i18n="emptyHistory">暂无查询记录</div>
       </div>
     </div>
 
     <!-- 状态栏 -->
     <div class="statusbar">
-      <span id="status">就绪</span>
+      <span id="status" data-i18n="statusReady">就绪</span>
       <span class="version">v1.0.0</span>
     </div>
   </div>

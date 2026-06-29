@@ -1,7 +1,9 @@
 const { ipcRenderer } = require('electron');
+const i18n = require('./i18n');
 
 // 状态管理
 let currentDict = 'leo';
+let currentLang = localStorage.getItem('germanDictLang') || 'zh';
 let history = JSON.parse(localStorage.getItem('germanDictHistory') || '[]');
 
 // DOM 元素
@@ -11,6 +13,7 @@ const status = document.getElementById('status');
 
 // 初始化
 document.addEventListener('DOMContentLoaded', () => {
+  applyLang(currentLang);
   renderHistory();
   searchInput.focus();
 
@@ -33,29 +36,29 @@ function selectDict(btn) {
   document.querySelectorAll('.dict-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   currentDict = btn.dataset.source;
-  setStatus(`已选择: ${btn.textContent.trim()}`);
+  setStatus(`${i18n[currentLang].statusSelected}: ${btn.textContent.trim()}`);
 }
 
 // 搜索单词
 async function searchWord() {
   const word = searchInput.value.trim();
   if (!word) {
-    setStatus('请输入德语单词');
+    setStatus(i18n[currentLang].statusEnterWord);
     searchInput.focus();
     return;
   }
 
-  setStatus('正在查询...');
+  setStatus(i18n[currentLang].statusSearching);
   try {
     const result = await ipcRenderer.invoke('search-word', word, currentDict);
     if (result.success) {
-      setStatus(`已在 ${result.source} 中查询: ${word}`);
+      setStatus(`${result.source}: ${word}`);
       addToHistory(word);
     } else {
-      setStatus(`查询失败: ${result.error}`);
+      setStatus(`${i18n[currentLang].statusFailed}: ${result.error}`);
     }
   } catch (err) {
-    setStatus(`错误: ${err.message}`);
+    setStatus(`${i18n[currentLang].statusError}: ${err.message}`);
   }
 }
 
@@ -63,18 +66,18 @@ async function searchWord() {
 async function searchAll() {
   const word = searchInput.value.trim();
   if (!word) {
-    setStatus('请输入德语单词');
+    setStatus(i18n[currentLang].statusEnterWord);
     searchInput.focus();
     return;
   }
 
-  setStatus('正在打开所有词典...');
+  setStatus(i18n[currentLang].statusOpening);
   try {
     await ipcRenderer.invoke('search-all', word);
-    setStatus(`已在全部词典中查询: ${word}`);
+    setStatus(`${word} - all dictionaries`);
     addToHistory(word);
   } catch (err) {
-    setStatus(`错误: ${err.message}`);
+    setStatus(`${i18n[currentLang].statusError}: ${err.message}`);
   }
 }
 
@@ -99,7 +102,7 @@ function addToHistory(word) {
 // 渲染历史记录
 function renderHistory() {
   if (history.length === 0) {
-    historyList.innerHTML = '<div class="empty-hint">暂无查询记录</div>';
+    historyList.innerHTML = `<div class="empty-hint">${i18n[currentLang].emptyHistory}</div>`;
     return;
   }
 
@@ -123,7 +126,7 @@ function clearHistory() {
   history = [];
   localStorage.removeItem('germanDictHistory');
   renderHistory();
-  setStatus('历史记录已清空');
+  setStatus(i18n[currentLang].statusCleared);
 }
 
 // 设置状态
@@ -149,4 +152,32 @@ function minimizeWindow() {
 
 function closeWindow() {
   ipcRenderer.invoke('quit-app');
+}
+
+// 切换语言
+function switchLang() {
+  currentLang = currentLang === 'zh' ? 'en' : 'zh';
+  localStorage.setItem('germanDictLang', currentLang);
+  applyLang(currentLang);
+}
+
+// 应用语言
+function applyLang(lang) {
+  const texts = i18n[lang];
+
+  // 更新文本内容
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (texts[key]) {
+      el.textContent = texts[key];
+    }
+  });
+
+  // 更新 placeholder
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    if (texts[key]) {
+      el.placeholder = texts[key];
+    }
+  });
 }
