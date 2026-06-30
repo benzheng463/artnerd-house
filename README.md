@@ -124,3 +124,7 @@ MIT License
 ---
 
 **享受德语学习！** 🇩🇪📚
+注意！本小品软件是为方便德语查阅的使用者准备！非商用/禁止用于商用，如遇版权纠纷与本帖无责！
+Attention! This software is intended for users who need to look up German text!
+It is for non-commercial use only and commercial use is prohibited.
+This post is not responsible for any copyright disputes arising from its use.
